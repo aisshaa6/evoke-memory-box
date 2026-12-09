@@ -6,6 +6,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useMemories } from '../hooks/useMemories';
 import { useLanguage } from '../contexts/LanguageContext';
 import SettingsSheet from '../components/SettingsSheet';
+import { dateLocale } from '../lib/themes';
 import './Home.css';
 
 export default function Home() {
@@ -33,11 +34,11 @@ export default function Home() {
     const closeSettings = useCallback(() => setShowSettings(false), []);
 
     const formatDate = (d) => {
-        try { return new Date(d).toLocaleDateString(language === 'tr' ? 'tr-TR' : language === 'ru' ? 'ru-RU' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }); }
+        try { return new Date(d).toLocaleDateString(dateLocale(language), { day: 'numeric', month: 'long', year: 'numeric' }); }
         catch { return d; }
     };
 
-    const currentFormattedDate = new Date().toLocaleDateString(language === 'tr' ? 'tr-TR' : language === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+    const currentFormattedDate = new Date().toLocaleDateString(dateLocale(language), { weekday: 'long', day: 'numeric', month: 'long' });
 
     const handlePhotoUpload = (e) => {
         const file = e.target.files?.[0];

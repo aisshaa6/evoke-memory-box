@@ -9,10 +9,16 @@ export const THEMES = [
 ];
 
 export const LANGUAGES = [
-    { id: 'tr', label: 'Türkçe', flag: '🇹🇷' },
-    { id: 'en', label: 'English', flag: '🇬🇧' },
-    { id: 'ru', label: 'Русский', flag: '🇷🇺' },
+    { id: 'az', label: 'Azərbaycanca', flag: '🇦🇿', locale: 'az-Latn-AZ' },
+    { id: 'tr', label: 'Türkçe', flag: '🇹🇷', locale: 'tr-TR' },
+    { id: 'en', label: 'English', flag: '🇬🇧', locale: 'en-US' },
+    { id: 'ru', label: 'Русский', flag: '🇷🇺', locale: 'ru-RU' },
 ];
+
+// BCP 47 locale for toLocaleDateString etc.
+export function dateLocale(lang) {
+    return LANGUAGES.find(l => l.id === lang)?.locale || 'en-US';
+}
 
 export function getSavedTheme() {
     try { return localStorage.getItem(THEME_STORAGE_KEY) || 'aurora'; } catch { return 'aurora'; }

@@ -6,7 +6,11 @@ const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
     const [language, setLanguage] = useState(() => {
-        return localStorage.getItem('memorybox_lang') || 'tr';
+        const saved = localStorage.getItem('memorybox_lang');
+        if (saved && translations[saved]) return saved;
+        // First visit: follow the device language when we support it (e.g. az, ru)
+        const device = (navigator.language || '').slice(0, 2).toLowerCase();
+        return translations[device] ? device : 'tr';
     });
 
     useEffect(() => {

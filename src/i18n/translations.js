@@ -1,3 +1,5 @@
+import { az } from './az';
+
 export const translations = {
     tr: {
         nav: {
@@ -116,7 +118,20 @@ export const translations = {
             loginHere: "Hesabınıza giriş yapın",
             errorName: "Lütfen adınızı girin.",
             errorPassword: "Şifreler uyuşmuyor.",
-            confirmEmail: "Hesabınız oluşturuldu! Giriş yapmadan önce e-postanızdaki bağlantıyla hesabınızı doğrulayın."
+            confirmEmail: "Hesabınız oluşturuldu! Giriş yapmadan önce e-postanızdaki bağlantıyla hesabınızı doğrulayın.",
+            errorTitle: "Giriş yapılamadı",
+            signupErrorTitle: "Hesap oluşturulamadı",
+            errors: {
+                invalidCredentials: "E-posta veya şifre hatalı. Tekrar deneyin.",
+                emailNotConfirmed: "E-postanız henüz doğrulanmadı. Gelen kutunuzdaki doğrulama bağlantısına dokunun.",
+                userExists: "Bu e-postayla zaten bir hesap var. Giriş yapmayı deneyin.",
+                weakPassword: "Şifre çok zayıf. En az 6 karakter kullanın.",
+                invalidEmail: "E-posta adresi geçerli değil.",
+                rateLimit: "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
+                network: "İnternet bağlantısı yok veya sunucu yanıt vermiyor.",
+                signupDisabled: "Yeni kayıtlar şu anda kapalı.",
+                unknown: "Beklenmeyen bir hata oluştu. Biraz sonra tekrar deneyin."
+            }
         },
         map: {
             title: "Anı Haritası",
@@ -364,7 +379,20 @@ export const translations = {
             loginHere: "Login to your account",
             errorName: "Please enter your name.",
             errorPassword: "Passwords do not match.",
-            confirmEmail: "Account created! Confirm it with the link in your email, then log in."
+            confirmEmail: "Account created! Confirm it with the link in your email, then log in.",
+            errorTitle: "Couldn’t log in",
+            signupErrorTitle: "Couldn’t create account",
+            errors: {
+                invalidCredentials: "Email or password is incorrect. Please try again.",
+                emailNotConfirmed: "Your email isn’t confirmed yet. Tap the confirmation link in your inbox.",
+                userExists: "An account with this email already exists. Try logging in.",
+                weakPassword: "Password is too weak. Use at least 6 characters.",
+                invalidEmail: "This email address isn’t valid.",
+                rateLimit: "Too many attempts. Please try again in a few minutes.",
+                network: "No internet connection, or the server isn’t responding.",
+                signupDisabled: "New sign-ups are currently closed.",
+                unknown: "Something unexpected went wrong. Please try again shortly."
+            }
         },
         map: {
             title: "Memory Map",
@@ -611,7 +639,20 @@ export const translations = {
             loginHere: "Войдите в свой аккаунт",
             errorName: "Пожалуйста, введите ваше имя.",
             errorPassword: "Пароли не совпадают.",
-            confirmEmail: "Аккаунт создан! Подтвердите его по ссылке из письма, затем войдите."
+            confirmEmail: "Аккаунт создан! Подтвердите его по ссылке из письма, затем войдите.",
+            errorTitle: "Не удалось войти",
+            signupErrorTitle: "Не удалось создать аккаунт",
+            errors: {
+                invalidCredentials: "Неверный e-mail или пароль. Попробуйте ещё раз.",
+                emailNotConfirmed: "E-mail ещё не подтверждён. Нажмите на ссылку подтверждения в письме.",
+                userExists: "Аккаунт с этим e-mail уже существует. Попробуйте войти.",
+                weakPassword: "Слишком простой пароль. Используйте не менее 6 символов.",
+                invalidEmail: "Некорректный адрес e-mail.",
+                rateLimit: "Слишком много попыток. Попробуйте через несколько минут.",
+                network: "Нет подключения к интернету или сервер не отвечает.",
+                signupDisabled: "Регистрация сейчас закрыта.",
+                unknown: "Произошла непредвиденная ошибка. Попробуйте чуть позже."
+            }
         },
         map: {
             title: "Карта воспоминаний",
@@ -741,5 +782,6 @@ export const translations = {
             yearlyDistribution: "Распределение по годам",
             categoryAnalysis: "Анализ категорий"
         }
-    }
+    },
+    az,
 };
