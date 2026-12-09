@@ -6,6 +6,7 @@ import L from 'leaflet';
 import { ArrowLeft, MapPin, Star, Calendar } from 'lucide-react';
 import 'leaflet/dist/leaflet.css';
 import { useLanguage } from '../contexts/LanguageContext';
+import { dateLocale } from '../lib/themes';
 import './MapView.css';
 
 // Fix default icon paths broken by Vite bundler
@@ -95,7 +96,7 @@ export default function MapView() {
     }, [memories.length]);
 
     const formatDate = (d) => {
-        try { return new Date(d).toLocaleDateString(language === 'tr' ? 'tr-TR' : language === 'ru' ? 'ru-RU' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }); }
+        try { return new Date(d).toLocaleDateString(dateLocale(language), { day: 'numeric', month: 'long', year: 'numeric' }); }
         catch { return d; }
     };
 

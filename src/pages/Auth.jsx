@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import EvokeLogo from '../components/EvokeLogo';
-import { Mail, Lock, User, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, Eye, EyeOff, AlertCircle, CheckCircle2, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LANGUAGES } from '../lib/themes';
+import { authErrorKey } from '../lib/authErrors';
 import './Auth.css';
 
 export default function Auth() {
@@ -14,33 +15,52 @@ export default function Auth() {
     const [password, setPassword] = useState('');
     const [passwordConfirm, setPasswordConfirm] = useState('');
     const [showPassword, setShowPassword] = useState(false);
-    const [error, setError] = useState('');
+    // Notice holds i18n keys, not text, so it re-translates if the language changes
+    // while it is visible. type: 'error' | 'success'
+    const [notice, setNotice] = useState(null);
+    const noticeRef = useRef(null);
     const [isLoading, setIsLoading] = useState(false);
     
     const { login, signup } = useAuth();
     const navigate = useNavigate();
     const { t, language, setLanguage } = useLanguage();
 
+    // On small screens the notice can sit above the fold once the keyboard opens
+    useEffect(() => {
+        if (notice) noticeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, [notice]);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError('');
+        setNotice(null);
         setIsLoading(true);
 
         try {
             if (isLogin) {
                 await login(email, password);
             } else {
-                if (!name.trim()) throw new Error(t('auth.errorName'));
-                if (password !== passwordConfirm) throw new Error(t('auth.errorPassword'));
+                if (!name.trim()) {
+                    setNotice({ type: 'error', title: 'auth.signupErrorTitle', reason: 'auth.errorName' });
+                    return;
+                }
+                if (password !== passwordConfirm) {
+                    setNotice({ type: 'error', title: 'auth.signupErrorTitle', reason: 'auth.errorPassword' });
+                    return;
+                }
                 await signup(name, email, password);
             }
             navigate('/home');
         } catch (err) {
             if (err.code === 'CONFIRM_EMAIL') {
-                setError(t('auth.confirmEmail'));
+                setNotice({ type: 'success', reason: 'auth.confirmEmail' });
                 setIsLogin(true);
             } else {
-                setError(err.message);
+                if (import.meta.env.DEV) console.warn('[auth]', err);
+                setNotice({
+                    type: 'error',
+                    title: isLogin ? 'auth.errorTitle' : 'auth.signupErrorTitle',
+                    reason: `auth.errors.${authErrorKey(err)}`,
+                });
             }
         } finally {
             setIsLoading(false);
@@ -49,7 +69,7 @@ export default function Auth() {
 
     const toggleMode = () => {
         setIsLogin(!isLogin);
-        setError('');
+        setNotice(null);
         setName('');
         setEmail('');
         setPassword('');
@@ -91,7 +111,7 @@ export default function Auth() {
                         ))}
                     </div>
                     <div className="auth-header text-center mb-4">
-                        <div className="mb-3" style={{ display: 'inline-block' }}>
+                        <div className="auth-logo">
                             <EvokeLogo size={60} className="text-gradient" />
                         </div>
                         <h2>{isLogin ? t('auth.welcomeBack') : t('auth.joinUs')}</h2>
@@ -100,9 +120,27 @@ export default function Auth() {
                         </p>
                     </div>
 
-                {error && (
-                    <div className="auth-error">
-                        {error}
+                {notice && (
+                    <div
+                        ref={noticeRef}
+                        className={`auth-notice auth-notice--${notice.type}`}
+                        role={notice.type === 'error' ? 'alert' : 'status'}
+                    >
+                        <span className="auth-notice-icon" aria-hidden="true">
+                            {notice.type === 'error' ? <AlertCircle size={20} /> : <CheckCircle2 size={20} />}
+                        </span>
+                        <div className="auth-notice-body">
+                            {notice.title && <strong className="auth-notice-title">{t(notice.title)}</strong>}
+                            <span className="auth-notice-reason">{t(notice.reason)}</span>
+                        </div>
+                        <button
+                            type="button"
+                            className="auth-notice-close"
+                            onClick={() => setNotice(null)}
+                            aria-label={t('settings.close')}
+                        >
+                            <X size={16} />
+                        </button>
                     </div>
                 )}
 

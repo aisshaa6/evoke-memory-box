@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useMemories } from '../hooks/useMemories';
 import { Search, Filter, Calendar, MapPin, Tag, ArrowLeft, Star, Clock, Trash2, Edit, Shuffle, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { dateLocale } from '../lib/themes';
 import './Browse.css';
 
 export default function Browse() {
@@ -179,7 +180,7 @@ export default function Browse() {
 
                                 <div className="card-content">
                                     <div className="meta-info">
-                                        <span className="card-date badge-light">{new Date(memory.date).toLocaleDateString(language === 'tr' ? 'tr-TR' : language === 'ru' ? 'ru-RU' : 'en-US')}</span>
+                                        <span className="card-date badge-light">{new Date(memory.date).toLocaleDateString(dateLocale(language))}</span>
                                         {memory.location && <span className="card-location badge-light"><MapPin size={12} /> {memory.location}</span>}
                                     </div>
 
@@ -222,7 +223,7 @@ export default function Browse() {
 
                             <div className="modal-body p-4">
                                 <div className="meta-info mb-2 flex-center gap-2">
-                                    <span className="badge-light">{new Date(randomMemory.date).toLocaleDateString(language === 'tr' ? 'tr-TR' : language === 'ru' ? 'ru-RU' : 'en-US')}</span>
+                                    <span className="badge-light">{new Date(randomMemory.date).toLocaleDateString(dateLocale(language))}</span>
                                     {randomMemory.location && <span className="badge-light"><MapPin size={12} /> {randomMemory.location}</span>}
                                 </div>
                                 <h2 className="modal-title mb-3">{randomMemory.title}</h2>

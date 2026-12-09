@@ -7,6 +7,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import LocationMapPicker from '../components/LocationMapPicker';
 import { readImageFile, MAX_PHOTO_MB } from '../lib/image';
 import { DEFAULT_TAG_KEYS, normalizeTag } from '../i18n/tags';
+import { dateLocale } from '../lib/themes';
 import './MemoryDetail.css';
 
 export default function MemoryDetail() {
@@ -131,7 +132,7 @@ export default function MemoryDetail() {
     };
 
     const formatDate = (d) => {
-        try { return new Date(d).toLocaleDateString(language === 'tr' ? 'tr-TR' : language === 'ru' ? 'ru-RU' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }); }
+        try { return new Date(d).toLocaleDateString(dateLocale(language), { day: 'numeric', month: 'long', year: 'numeric' }); }
         catch { return d; }
     };
 

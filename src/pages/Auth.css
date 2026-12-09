@@ -1,5 +1,6 @@
 .auth-container {
     min-height: 100vh;
+    min-height: 100dvh; /* mobile browser chrome (URL bar) doesn't eat the layout */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -29,8 +30,9 @@
     display: flex;
     width: 100%;
     max-width: 900px;
-    height: 660px; /* Fixed height for both login and signup */
-    max-height: 95vh; /* Ensure it fits on small screens */
+    /* Same height for login and signup, but grows when an error notice is
+       shown instead of clipping the footer */
+    min-height: min(660px, 95vh);
     padding: 0;
     border-radius: 28px;
     overflow: hidden;
@@ -51,7 +53,8 @@
     padding: 3rem 2.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center; /* never push the logo out of the top edge */
+    overflow-y: auto;
     position: relative;
     z-index: 1;
 }
@@ -128,6 +131,12 @@
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+.auth-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.75rem;
 }
 
 .auth-header h2 {
@@ -261,16 +270,84 @@
     text-decoration-color: var(--text-primary);
 }
 
-.auth-error {
-    background: rgba(255, 65, 108, 0.1);
-    border: 1px solid rgba(255, 65, 108, 0.3);
-    color: #FF416C;
-    padding: 0.8rem 1rem;
-    border-radius: 12px;
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
+.auth-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.75rem 0.5rem 0.75rem 0.9rem;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+    text-align: left;
     animation: slideDown 0.3s ease;
+    scroll-margin: 1rem;
+}
+
+.auth-notice--error {
+    background: rgba(255, 65, 108, 0.1);
+    border: 1px solid rgba(255, 65, 108, 0.35);
+    color: #C81E4B; /* darker than #FF416C: 4.5:1 on the light glass card */
+}
+
+.auth-notice--success {
+    background: rgba(46, 160, 110, 0.1);
+    border: 1px solid rgba(46, 160, 110, 0.35);
+    color: #1E7A52;
+}
+
+.auth-notice-icon {
+    flex-shrink: 0;
+    display: flex;
+    margin-top: 1px;
+}
+
+.auth-notice-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.auth-notice-title {
+    font-weight: 600;
+}
+
+.auth-notice-reason {
+    color: var(--text-primary);
+}
+
+.auth-notice-close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    margin: -6px 0 -6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.auth-notice-close:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark-aurora"] .auth-notice--error,
+[data-theme="midnight"] .auth-notice--error {
+    color: #FF7A98;
+}
+
+[data-theme="dark-aurora"] .auth-notice--success,
+[data-theme="midnight"] .auth-notice--success {
+    color: #6FD6A6;
 }
 
 /* Dark Theme Adjustments */
@@ -312,4 +389,34 @@
     background: rgba(255, 255, 255, 0.7);
     border-color: rgba(255, 255, 255, 0.9);
     color: var(--text-primary);
+}
+
+/* Keep last: must override the base card/form rules above */
+/* Mobile: the card grows with its content and the page scrolls.
+   Before, a fixed 660px card with max-height: 95vh + overflow: hidden
+   vertically centred content taller than the card, so the top (logo and
+   language row) was pushed out and clipped, worst in signup mode. */
+@media (max-width: 767px) {
+    .auth-container {
+        align-items: flex-start;
+        padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .auth-split-card {
+        height: auto;
+        max-height: none;
+        margin: auto 0; /* centred when it fits, top-aligned when it doesn't */
+    }
+
+    .auth-form-side {
+        padding: 1.25rem 1.25rem 1.75rem;
+    }
+
+    .auth-header h2 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-notice { animation: none; }
 }
